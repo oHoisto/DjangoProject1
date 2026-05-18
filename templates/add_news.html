@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block body_class %}no-anim{% endblock %}
+{% block title %}Добавить новость{% endblock %}
+
+{% block extra_css %}
+    <style>
+        .btn,
+        .news-card {
+            transition: none !important;
+        }
+        .btn:hover,
+        .news-card:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        .form-control:focus {
+            box-shadow: none !important;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4 text-center">Добавить новость</h1>
+
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            Пожалуйста, исправьте ошибки в форме.
+        </div>
+    {% endif %}
+
+    <form method="post" class="news-card">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            {{ form.title.label_tag }}
+            {{ form.title }}
+            {{ form.title.errors }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.content.label_tag }}
+            {{ form.content }}
+            {{ form.content.errors }}
+        </div>
+
+        <div class="mb-4">
+            {{ form.author.label_tag }}
+            {{ form.author }}
+            {{ form.author.errors }}
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success">
+                Сохранить новость
+            </button>
+        </div>
+    </form>
+{% endblock %}
